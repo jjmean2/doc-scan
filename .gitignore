@@ -10,3 +10,6 @@
 xcuserdata/
 DerivedData/
 *.xcodeproj/
+
+# Claude Code worktrees
+/.claude/worktrees/
