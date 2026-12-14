@@ -8,7 +8,13 @@
 
 요구 사항: macOS 13 이상, Xcode 또는 Command Line Tools(Swift 5.9 이상)
 
-## 빌드
+## 설치
+
+```sh
+brew install jjmean2/tap/doc-scan   # 명령 이름은 scan
+```
+
+## 소스에서 빌드
 
 ```sh
 swift build -c release
