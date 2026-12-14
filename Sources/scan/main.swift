@@ -9,6 +9,9 @@ import Vision
 
 // MARK: - Options
 
+/// 릴리스할 때 git 태그(v<버전>)와 함께 올린다.
+let scanVersion = "0.1.0"
+
 enum Mode: String { case color, enhance, bw }
 
 struct Options {
@@ -26,6 +29,7 @@ func stderr(_ s: String) {
 func usage() -> Never {
     stderr("""
     usage: scan <input...> -o <output> [--mode color|enhance|bw] [--corners x1,y1,...,x4,y4] [-v]
+           scan --version
 
       -o, --output  .pdf          모든 입력을 PDF 하나로 (입력 순서 = 페이지 순서)
                     .png / .jpg   입력이 하나일 때 이미지로
@@ -35,6 +39,7 @@ func usage() -> Never {
                     bw      흑백 이진화
       --corners     자동 검출 대신 꼭짓점 지정. 좌상단 원점 픽셀 좌표, TL,TR,BR,BL 순서 (입력 1개일 때만)
       -v            검출된 꼭짓점 출력
+      --version     버전 출력
     """)
     exit(2)
 }
@@ -67,6 +72,9 @@ func parseArgs() -> Options {
             o.verbose = true
         case "-h", "--help":
             usage()
+        case "--version":
+            print("scan \(scanVersion)")
+            exit(0)
         default:
             if a.hasPrefix("-") { usage() }
             o.inputs.append(a)

@@ -23,6 +23,7 @@ scan p1.jpg p2.jpg p3.jpg -o doc.pdf       # 여러 장을 PDF 하나로
 scan *.heic -o scanned/ --mode bw          # 폴더로, 흑백
 scan photo.jpg -o out.png -v               # 검출된 꼭짓점 출력
 scan photo.jpg -o out.png --corners 120,80,1900,60,1980,2700,90,2750   # 꼭짓점 직접 지정
+scan --version
 ```
 
 `-v`가 출력하는 좌표는 `--corners`에 그대로 넣을 수 있는 형식(좌상단 원점, TL,TR,BR,BL)이다. 자동 검출이 살짝 어긋났을 때 그 값을 고쳐서 다시 실행하면 된다.
