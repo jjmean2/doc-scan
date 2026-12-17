@@ -10,7 +10,7 @@ import Vision
 // MARK: - Options
 
 /// 릴리스할 때 git 태그(v<버전>)와 함께 올린다.
-let scanVersion = "0.1.0"
+let docScanVersion = "0.2.0"
 
 enum Mode: String { case color, enhance, bw }
 
@@ -28,8 +28,8 @@ func stderr(_ s: String) {
 
 func usage() -> Never {
     stderr("""
-    usage: scan <input...> -o <output> [--mode color|enhance|bw] [--corners x1,y1,...,x4,y4] [-v]
-           scan --version
+    usage: doc-scan <input...> -o <output> [--mode color|enhance|bw] [--corners x1,y1,...,x4,y4] [-v]
+           doc-scan --version
 
       -o, --output  .pdf          모든 입력을 PDF 하나로 (입력 순서 = 페이지 순서)
                     .png / .jpg   입력이 하나일 때 이미지로
@@ -73,7 +73,7 @@ func parseArgs() -> Options {
         case "-h", "--help":
             usage()
         case "--version":
-            print("scan \(scanVersion)")
+            print("doc-scan \(docScanVersion)")
             exit(0)
         default:
             if a.hasPrefix("-") { usage() }
